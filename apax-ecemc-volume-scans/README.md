@@ -568,3 +568,37 @@ How many grid points are needed (worst case over 36 element pairs × 17 channels
 - **pueue daemon in an agent shell's process group:** a low-memory reaper killed that group and took the daemon down mid-run. Start it with `setsid -f pueued -d`.
 
 Raw evaluation output: `logs/arms_eval_raw.md`, `logs/eval/` (one file per model × test set). Summaries: `logs/strain_ladder_summary.md`, `logs/stress_summary.md`, `logs/cutoff_tensor_summary.md`, `logs/pw2_summary.md`. Training logs: `logs/log_arm_*.csv`.
+
+## 5 vs 6 Å cutoff: error distributions, not just RMSEs (2026-11-04)
+Do 6 Å students have a narrower error distribution than 5 Å ones? Two pairs of arms whose configs differ **only** in `r_max` (checked by diffing the YAMLs):
+`g20_l1e3` vs `g20_r6t5_l1e3` (4 seeds each; the g20 data and pairwise λ = 1e3) and `fresh` vs `fresh_r6t5` (2 seeds each).
+Per-frame predictions on `test_md` (393 frames) and `test_gen` (376 frames), 135–151 atoms, student minus PET-MAD-m teacher.
+Forces are split into translational / rotational / intramolecular parts as above.
+Scripts: `scripts/dist_predict.py`, `scripts/dist_job.sh` (CPU), `scripts/dist_plot.py`. Full table: `logs/dist_5v6_stats.md`.
+
+![g20](figs/dist_5v6_g20.png)
+
+Width = standard deviation of the signed error, mean over seeds (seed sd in brackets):
+
+| arms, test | quantity | 5 Å | 6 Å | 6 Å / 5 Å | \|e\| 99 % ratio | \|e\| 99.9 % ratio |
+|---|---|---|---|---|---|---|
+| g20, md | force (meV/Å) | 90.86 (1.21) | 87.07 (1.60) | **0.96** | 0.94 | 1.01 |
+| g20, gen | force | 88.52 (0.72) | 84.62 (1.22) | **0.96** | 0.95 | 1.00 |
+| g20, md | translational | 17.24 (1.52) | 16.18 (1.51) | 0.94 | 0.94 | 0.94 |
+| g20, gen | translational | 18.30 (1.25) | 17.77 (1.23) | 0.97 | 0.95 | 0.95 |
+| g20, md | energy (meV/atom) | 1.89 (0.07) | 1.94 (0.15) | **1.03** | 1.02 | 1.08 |
+| g20, gen | energy | 1.81 (0.03) | 1.86 (0.10) | **1.03** | 1.00 | 1.10 |
+| fresh, md | force | 92.53 (0.48) | 86.55 (0.24) | 0.94 | 0.91 | 0.91 |
+| fresh, gen | force | 102.64 (0.38) | 96.08 (1.48) | 0.94 | 0.93 | 0.95 |
+| fresh, md | translational | 22.35 (0.32) | 18.19 (0.27) | **0.81** | 0.87 | 0.92 |
+| fresh, gen | translational | 31.68 (1.70) | 26.20 (0.67) | **0.83** | 0.87 | 0.85 |
+| fresh, md | energy | 2.59 (0.06) | 2.60 (0.14) | 1.00 | 1.11 | 1.08 |
+| fresh, gen | energy | 3.05 (0.00) | 2.98 (0.20) | 0.98 | 0.88 | 0.95 |
+
+- **With good data, 6 Å barely narrows anything.** On g20, force width drops 4 % (more than the seed spread), translational 3–6 % (within it), and the extreme tail (99.9 %) not at all. Energy width doesn't change.
+- **The cutoff mostly compensates for sparse data.** On `fresh`, 6 Å cuts the translational width by 17–19 %; on g20 that shrinks to 3–6 %.
+- **6 Å makes the energy bias far more repeatable across seeds.** Seed sd of the mean energy error: g20 0.82 → 0.20 (md) and 0.79 → 0.14 (gen) meV/atom; fresh 0.35 → 0.12 and 0.53 → 0.08. With 2–4 seeds, treat this with care.
+- **Translational errors are a sharp core plus a heavy tail.** Median |e| is ~1.5 meV/Å against a std of 16–18, and kurtosis is in the hundreds. A small fraction of components sets the RMSE. Which atoms (or molecule types) those are has not been checked.
+- **What 5 Å buys (separate measurement, randomly initialised GMNN, RX 9070 XT):** a force call with no skin is 1.57× faster than 6 Å on a 9,664-atom EC:EMC supercell (42 vs 73 raw pairs per atom). With an MD skin of 0.5–1.0 Å the pair ratio drops from 1.73× to 1.59–1.65×.
+
+**Verdict:** for neat EC:EMC with g20-sized data, 5 Å costs ~4 % in force width and nothing in energy width, for roughly 1.5× speed. The open costs are seed-to-seed energy bias and anything this test can't see: liquid properties (density, transport) and salt beyond one LiPF6 per box.
