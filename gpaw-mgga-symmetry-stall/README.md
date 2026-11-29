@@ -89,25 +89,38 @@ for α > 0. At n = 10⁻⁶, s = 1 it is 1.47 (exchange) and −3.69 (correlatio
 smooth there. The points where this kink switches carry less than 0.5 % of the flip, and the
 workaround below does not touch them.
 
-## Workaround tested
+## Fix tested
 
-Set μ = 0 where ñ < 10⁻⁶ (`probe_fix.py`, `fix_summary.txt`, `valid_summary.txt`):
+Vacuum mask (`probe_vacuum_mask.py`, `vacuum_mask_output.txt`): where ñ < n_min on the fine grid,
+set e = v = ∂e/∂σ = ∂e/∂τ = 0 instead of clipping n. The mask is keyed on ñ, which is mixed, so it
+does not switch from one iteration to the next.
 
-| case | stock | μ = 0 where ñ < 10⁻⁶ |
-|---|---|---|
-| LAK, 800 eV, 35³ | cycle | converged in 12 iterations, 2 µeV from `symmetry='off'` |
-| LAK, 800 eV, 36³ | cycle | converged in 12 iterations |
-| LAK, 500 eV, 28³ | cycle | converged in 12 iterations |
-| r2SCAN, 800 eV | converged | converged, E shifted by 0.3 meV |
+| case, symmetry on | stock | mask, n_min = 10⁻¹⁰ | mask, n_min = 10⁻⁶ |
+|---|---|---|---|
+| LAK, 800 eV, 35³ | cycle | −24.556787, 12 it | −24.556786, 12 it |
+| LAK, 800 eV, 36³ | cycle | −24.556633, 12 it | −24.556632, 12 it |
+| LAK, 500 eV, 28³ | cycle | −24.518995, 12 it | −24.518995, 12 it |
+| r2SCAN, 800 eV | −24.858047 | −24.858343, 11 it | −24.858343, 11 it |
 
-The 0.3 meV shift comes from changing μ in H but not e in E. Clipping τ̃ ≥ 10⁻⁷ every iteration does
-not help.
+Reference: with `symmetry='off'` and no mask, LAK gives −24.556789 and r2SCAN −24.858346
+(`r2scan_symoff_output.txt`).
+
+The 1 + μ < 0 points therefore also bias a converged calculation. Stock r2SCAN with symmetry is
+0.30 meV too high; the mask removes the error.
+
+Patching inputs does not work (`xc_edge_input.py` and an inline check at n = 10⁻¹⁰, σ = 10⁻³²):
+
+- Clipping τ to τ_W gives the same μ = −115 as τ < 0, because libxc already floors α.
+- Flooring τ at 10⁻⁷ sets μ to 0, but ∂e/∂σ stays at about 10¹¹. Doing this on the coarse grid every
+  iteration did not converge.
+- Clipping σ is libxc's Fermi-hole-curvature mode, which GPAW disables because it makes the
+  derivatives discontinuous.
 
 ## Possible fixes
 
-- **Sanitize the libxc input.** Treat ñ ≤ n_min as vacuum, with e = v = μ = 0 or a smooth blend to that
-  limit, applied to e as well so that E, v and μ stay consistent. Today n is clipped while σ and τ are
-  not.
+- **Mask instead of clip** (tested above). In `c/xc/libxc.cpp`, zero all outputs where n < NMIN
+  instead of raising n to NMIN. This matches the convention of returning zero for a non-positive
+  density argument.
 - **Keep the pseudo-cores non-negative.** Evaluate ñ_c and τ̃_c in real space from the radial splines,
   or clip them to ≥ 0 and renormalize.
 - **Mix τ̃** together with ñ and D_asii.

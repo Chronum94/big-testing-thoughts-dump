@@ -1,0 +1,2 @@
+r2SCAN stock, symmetry default: E = -24.858047
+r2SCAN stock, symmetry off: E = -24.858346

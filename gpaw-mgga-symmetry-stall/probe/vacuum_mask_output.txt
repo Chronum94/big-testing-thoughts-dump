@@ -1,0 +1,8 @@
+mask n<1e-10 MGGA_X_LAK     800 eV grid default: converged E=-24.556787  niter 12
+mask n<1e-10 MGGA_X_LAK     800 eV grid 36: converged E=-24.556633  niter 12
+mask n<1e-10 MGGA_X_LAK     500 eV grid default: converged E=-24.518995  niter 12
+mask n<1e-10 MGGA_X_R2SCAN  800 eV grid default: converged E=-24.858343  niter 11
+mask n<1e-06 MGGA_X_LAK     800 eV grid default: converged E=-24.556786  niter 12
+mask n<1e-06 MGGA_X_LAK     800 eV grid 36: converged E=-24.556632  niter 12
+mask n<1e-06 MGGA_X_LAK     500 eV grid default: converged E=-24.518995  niter 12
+mask n<1e-06 MGGA_X_R2SCAN  800 eV grid default: converged E=-24.858343  niter 11
