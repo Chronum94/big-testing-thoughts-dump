@@ -1,0 +1,281 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.1b1
+
+User:   chronum@Chronum-Desktop
+Date:   Sun Nov 29 12:39:07 2026
+Arch:   x86_64
+Pid:    36279
+CWD:    /home/chronum/big-testing-thoughts-dump/gpaw-mgga-symmetry-stall
+units:  Angstrom and eV
+cores:  1
+OpenMP: False
+
+Versions:
+  Python: 3.11.18
+  ASE:    3.30.0
+  Numpy:  2.4.6
+  Scipy:  1.17.1
+  Libxc:  7.1.2
+
+Paths:
+  gpaw:  /home/chronum/gpaw/gpaw
+  _gpaw: /home/chronum/gpaw/_gpaw.cpython-311-x86_64-linux-gnu.so
+  ase:   /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/ase
+  numpy: /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/numpy
+  scipy: /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/scipy
+
+Git-hashes:
+  gpaw:  d1337a4ced
+  _gpaw: d1337a4ced
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    serial
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=800),
+  maxiter=40,
+  xc=XC(name='TPSS')
+
+Diagonalizing LCAO Hamiltonian
+Converting LCAO to pw mode
+    .------------.  
+   /|            |  
+  / |            |  
+ *  |      H     |  
+ |  |  H         |  
+ |  |   HC       |  
+ |  .-----H------.  
+ | /            /   
+ |/            /    
+ *------------*     
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |        z |    initial magnetic moments |
+|---|--------|----------|----------|----------|-----------------------------|
+| 0 |      C | 2.629118 | 2.629118 | 2.629118 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |      H | 3.258236 | 3.258236 | 3.258236 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |      H | 2.000000 | 2.000000 | 3.258236 | ( 0.0000,  0.0000,  0.0000) |
+| 3 |      H | 3.258236 | 2.000000 | 2.000000 | ( 0.0000,  0.0000,  0.0000) |
+| 4 |      H | 2.000000 | 3.258236 | 2.000000 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |        z |  lengths |    angles |
+|----------|----------|----------|----------|----------|-----------|
+|      yes | 5.258236 | 0.000000 | 0.000000 | 5.258236 | 90.000000 |
+|      yes | 0.000000 | 5.258236 | 0.000000 | 5.258236 | 90.000000 |
+|      yes | 0.000000 | 0.000000 | 5.258236 | 5.258236 | 90.000000 |
+
+
+Number of symmetries: 24
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|    | kind |            matrix            |
+|----|------|------------------------------|
+|  0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+|  1 |  σ   |  1, 0, 0,  0, 0, 1,  0, 1, 0 |
+|  2 |  σ   |  1, 0, 0,  0, 0,-1,  0,-1, 0 |
+|  3 |  C2  |  1, 0, 0,  0,-1, 0,  0, 0,-1 |
+|  4 |  σ   |  0, 1, 0,  1, 0, 0,  0, 0, 1 |
+|  5 |  C3  |  0, 1, 0,  0, 0, 1,  1, 0, 0 |
+|  6 |  C3  |  0, 1, 0,  0, 0,-1, -1, 0, 0 |
+|  7 |  S4  |  0, 1, 0, -1, 0, 0,  0, 0,-1 |
+|  8 |  C3  |  0, 0, 1,  1, 0, 0,  0, 1, 0 |
+|  9 |  σ   |  0, 0, 1,  0, 1, 0,  1, 0, 0 |
+| 10 |  S4  |  0, 0, 1,  0,-1, 0, -1, 0, 0 |
+| 11 |  C3  |  0, 0, 1, -1, 0, 0,  0,-1, 0 |
+| 12 |  C3  |  0, 0,-1,  1, 0, 0,  0,-1, 0 |
+| 13 |  σ   |  0, 0,-1,  0, 1, 0, -1, 0, 0 |
+| 14 |  S4  |  0, 0,-1,  0,-1, 0,  1, 0, 0 |
+| 15 |  C3  |  0, 0,-1, -1, 0, 0,  0, 1, 0 |
+| 16 |  S4  |  0,-1, 0,  1, 0, 0,  0, 0,-1 |
+| 17 |  C3  |  0,-1, 0,  0, 0, 1, -1, 0, 0 |
+| 18 |  C3  |  0,-1, 0,  0, 0,-1,  1, 0, 0 |
+| 19 |  σ   |  0,-1, 0, -1, 0, 0,  0, 0, 1 |
+| 20 |  C2  | -1, 0, 0,  0, 1, 0,  0, 0,-1 |
+| 21 |  S4  | -1, 0, 0,  0, 0, 1,  0,-1, 0 |
+| 22 |  S4  | -1, 0, 0,  0, 0,-1,  0, 1, 0 |
+| 23 |  C2  | -1, 0, 0,  0,-1, 0,  0, 0, 1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+Plane wave coefficients: 3749
+Cutoff: 800.0 eV
+
+Spin-components: 1 (collinear spins)
+Bands:           8
+Projectors:      17
+Spin-degeneracy: 2
+Datatype:        float64
+
+Memory:
+  Storage: CPU
+  Wave functions: 479_872 bytes (479_872 per core)
+  Projectors: 1_319_648 bytes (1_319_648 per core)
+
+Parallelization:
+  kpt/spin: 1
+  domain:   1
+  band:     1
+
+Density:
+  Valence electrons: 8.0
+  Components: 1
+  Grid points: [35 35 35]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [35 35 35]
+
+species:
+  C:
+    name:    Carbon
+    id:      4aa54d4b901d75f77cc0ea3eec22967b
+    Z:       6.0
+    valence: 4
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/gpaw_data/setups/C.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.20  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.14  # [Å]
+      core: 1.14  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -13.751 |    0.635 |
+    |   2p |  2.000 |      -5.284 |    0.635 |
+    |    s |        |      13.461 |    0.635 |
+    |    p |        |      21.927 |    0.635 |
+    |    d |        |       0.000 |    0.635 |
+  
+    Using partial waves for C as LCAO basis
+
+  H:
+    name:    Hydrogen
+    id:      d65de229564ff8ea4db303e23b6d1ecf
+    Z:       1.0
+    valence: 1
+    core:    0
+    charge:  0.0  # [|e|]
+    file:    /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/gpaw_data/setups/H.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.15  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 0.85  # [Å]
+      core: 0.53  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   1s |  1.000 |      -6.494 |    0.476 |
+    |    s |        |      20.717 |    0.476 |
+    |    p |        |       0.000 |    0.476 |
+  
+    Using partial waves for H as LCAO basis
+
+Reference energy: -1077.588764  # eV
+
+eigensolver:
+  PPCG
+  Converge bands: occupied
+  niter=2
+  
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.1000  # eV
+  
+
+poisson solver:
+  ecut: 6400.0  # eV
+
+xc functional:
+  name: TPSS with 2 nearest neighbor stencil
+
+Initialization done in: 1.462 s
+
+convergence criteria:
+- Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+- Maximum integral of absolute [dens]ity residual: 1e-06 electrons / valence electron
+- Maximum integral of absolute [eigenst]ate residual squared: 4e-08 eV^2 / valence electron
+maximum number of iterations: 40
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 12:39:10 |-7952410771748625114464256.000000 |+47.80 |       |
+|iter:   2| 12:39:12 |-152617960522932547243969871872.000000 |+56.21 | +0.28 |
+|iter:   3| 12:39:13 |-2522338602816332727924371226624.000000 |+59.19 | +0.26 |
+|iter:   4| 12:39:14 |-7325802194337356486276768858112.000000 |+60.22 | +0.25 |
+|iter:   5| 12:39:16 |-414031235432727534665642016768.000000 |+56.03 | +0.05 |
+|iter:   6| 12:39:17 |-6313406247812283292936583512064.000000 |+58.69 | +0.08 |
+|iter:   7| 12:39:19 |-7420119211888525195965351591936.000000 |+57.87 | -0.56 |
+|iter:   8| 12:39:20 |-6850427789583202710307202924544.000000 |+58.47 | -0.62 |
+|iter:   9| 12:39:21 |-26266679574433846787914269196288.000000 |+59.89 | -0.70 |
+|iter:  10| 12:39:22 |-43993675571051538541576653373440.000000 |+58.71 | -0.68 |
+|iter:  11| 12:39:24 |-86831246411680882590489042223104.000000 |+61.34 | -0.82 |
+|iter:  12| 12:39:25 |-108826260632355027971241630760960.000000 |+60.29 | -0.41 |
+|iter:  13| 12:39:27 |-20594564729925672269168435527680.000000 |+59.70 | -0.41 |
+|iter:  14| 12:39:28 |-16158750648595724264997572837376.000000 |+58.21 | -0.58 |
+|iter:  15| 12:39:29 |-1614999042866727400056117264384.000000 |+56.83 | -0.87 |
+|iter:  16| 12:39:31 |-4805676738702527466804189593600.000000 |+58.41 | -0.55 |
+|iter:  17| 12:39:32 |-26697820753974606583726371504128.000000 |+61.60 | -0.58 |
+|iter:  18| 12:39:33 |-296238708657251069476351246336.000000 |+57.88 | -0.58 |
+|iter:  19| 12:39:35 |-52718181406077653182187174887424.000000 |+61.48 | -0.47 |
+|iter:  20| 12:39:36 |-2486481133862597621219778887680.000000 |+58.20 | -0.44 |
+|iter:  21| 12:39:38 |-6975850751931798369379454812160.000000 |+60.16 | -0.53 |
+|iter:  22| 12:39:39 |-5941188847860111964196042702848.000000 |+58.39 | -0.39 |
+|iter:  23| 12:39:40 |-4969862677973316347704996003840.000000 |+58.44 | -0.41 |
+|iter:  24| 12:39:42 |-28231450476491013655086827044864.000000 |+58.81 | -0.66 |
+|iter:  25| 12:39:43 |-3645017796593011531257294618624.000000 |+58.61 | -0.40 |
+|iter:  26| 12:39:44 |-109448252109325602813224092172288.000000 |+61.02 | -0.49 |
+|iter:  27| 12:39:45 |-1243324137208796304432749871104.000000 |+55.63 | -0.51 |
+|iter:  28| 12:39:47 |-18505114988074268971307152441344.000000 |+58.55 | -0.39 |
+|iter:  29| 12:39:48 |-5845521354164750318903404527616.000000 |+60.50 | -0.46 |
+|iter:  30| 12:39:50 |-16678306828534995688352099860480.000000 |+59.33 | -0.47 |
+|iter:  31| 12:39:51 |-7024580692905189593777289822208.000000 |+56.95 | -0.50 |
+|iter:  32| 12:39:52 |-18118513805555776864974241005568.000000 |+58.91 | -0.43 |
+|iter:  33| 12:39:53 |-5238647942740578334123004788736.000000 |+58.66 | -0.38 |
+|iter:  34| 12:39:55 |-23391200910224928610928969121792.000000 |+59.61 | -0.87 |
+|iter:  35| 12:39:56 |-24543822173975455260369997529088.000000 |+59.48 | -0.41 |
+|iter:  36| 12:39:58 |-14164636725610128139677325066240.000000 |+59.47 | -0.48 |
+|iter:  37| 12:39:59 |-18793009296277497145645586186240.000000 |+59.43 | -0.49 |
+|iter:  38| 12:40:00 |-11522151430007685261064442740736.000000 |+58.82 | -0.93 |
+|iter:  39| 12:40:02 |-9418294899803546223113888858112.000000 |+59.77 | -0.43 |
+|iter:  40| 12:40:03 |-5672405577626678099959124852736.000000 |+59.90 | -0.70 |

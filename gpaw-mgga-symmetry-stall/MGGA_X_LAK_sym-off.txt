@@ -1,0 +1,269 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.1b1
+
+User:   chronum@Chronum-Desktop
+Date:   Sun Nov 29 12:38:42 2026
+Arch:   x86_64
+Pid:    36279
+CWD:    /home/chronum/big-testing-thoughts-dump/gpaw-mgga-symmetry-stall
+units:  Angstrom and eV
+cores:  1
+OpenMP: False
+
+Versions:
+  Python: 3.11.18
+  ASE:    3.30.0
+  Numpy:  2.4.6
+  Scipy:  1.17.1
+  Libxc:  7.1.2
+
+Paths:
+  gpaw:  /home/chronum/gpaw/gpaw
+  _gpaw: /home/chronum/gpaw/_gpaw.cpython-311-x86_64-linux-gnu.so
+  ase:   /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/ase
+  numpy: /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/numpy
+  scipy: /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/scipy
+
+Git-hashes:
+  gpaw:  d1337a4ced
+  _gpaw: d1337a4ced
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    serial
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=800),
+  maxiter=40,
+  symmetry=Symmetry(point_group=False, time_reversal=False),
+  xc=XC(name='MGGA_X_LAK+MGGA_C_LAK')
+
+Diagonalizing LCAO Hamiltonian
+Converting LCAO to pw mode
+    .------------.  
+   /|            |  
+  / |            |  
+ *  |      H     |  
+ |  |  H         |  
+ |  |   HC       |  
+ |  .-----H------.  
+ | /            /   
+ |/            /    
+ *------------*     
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |        z |    initial magnetic moments |
+|---|--------|----------|----------|----------|-----------------------------|
+| 0 |      C | 2.629118 | 2.629118 | 2.629118 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |      H | 3.258236 | 3.258236 | 3.258236 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |      H | 2.000000 | 2.000000 | 3.258236 | ( 0.0000,  0.0000,  0.0000) |
+| 3 |      H | 3.258236 | 2.000000 | 2.000000 | ( 0.0000,  0.0000,  0.0000) |
+| 4 |      H | 2.000000 | 3.258236 | 2.000000 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |        z |  lengths |    angles |
+|----------|----------|----------|----------|----------|-----------|
+|      yes | 5.258236 | 0.000000 | 0.000000 | 5.258236 | 90.000000 |
+|      yes | 0.000000 | 5.258236 | 0.000000 | 5.258236 | 90.000000 |
+|      yes | 0.000000 | 0.000000 | 5.258236 | 5.258236 | 90.000000 |
+
+
+Number of symmetries: 1
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+Plane wave coefficients: 3749
+Cutoff: 800.0 eV
+
+Spin-components: 1 (collinear spins)
+Bands:           8
+Projectors:      17
+Spin-degeneracy: 2
+Datatype:        float64
+
+Memory:
+  Storage: CPU
+  Wave functions: 479_872 bytes (479_872 per core)
+  Projectors: 1_319_648 bytes (1_319_648 per core)
+
+Parallelization:
+  kpt/spin: 1
+  domain:   1
+  band:     1
+
+Density:
+  Valence electrons: 8.0
+  Components: 1
+  Grid points: [35 35 35]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [35 35 35]
+
+species:
+  C:
+    name:    Carbon
+    id:      4aa54d4b901d75f77cc0ea3eec22967b
+    Z:       6.0
+    valence: 4
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/gpaw_data/setups/C.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.20  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.14  # [Å]
+      core: 1.14  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -13.751 |    0.635 |
+    |   2p |  2.000 |      -5.284 |    0.635 |
+    |    s |        |      13.461 |    0.635 |
+    |    p |        |      21.927 |    0.635 |
+    |    d |        |       0.000 |    0.635 |
+  
+    Using partial waves for C as LCAO basis
+
+  H:
+    name:    Hydrogen
+    id:      d65de229564ff8ea4db303e23b6d1ecf
+    Z:       1.0
+    valence: 1
+    core:    0
+    charge:  0.0  # [|e|]
+    file:    /home/chronum/miniconda3/envs/devenv/lib/python3.11/site-packages/gpaw_data/setups/H.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.15  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 0.85  # [Å]
+      core: 0.53  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   1s |  1.000 |      -6.494 |    0.476 |
+    |    s |        |      20.717 |    0.476 |
+    |    p |        |       0.000 |    0.476 |
+  
+    Using partial waves for H as LCAO basis
+
+Reference energy: -1077.588764  # eV
+
+eigensolver:
+  PPCG
+  Converge bands: occupied
+  niter=2
+  
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.1000  # eV
+  
+
+poisson solver:
+  ecut: 6400.0  # eV
+
+xc functional:
+  name: MGGA_X_LAK+MGGA_C_LAK with 2 nearest neighbor stencil
+
+Initialization done in: 1.203 s
+
+convergence criteria:
+- Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+- Maximum integral of absolute [dens]ity residual: 1e-06 electrons / valence electron
+- Maximum integral of absolute [eigenst]ate residual squared: 4e-08 eV^2 / valence electron
+maximum number of iterations: 40
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 12:38:44 |  -27.438646 | +0.86 |       |
+|iter:   2| 12:38:45 |  -27.035761 | -0.77 | -0.48 |
+|iter:   3| 12:38:47 |  -24.601359 | -0.55 | -0.52 |
+|iter:   4| 12:38:48 |  -24.532804 | -1.72 | -1.19 |
+|iter:   5| 12:38:49 |  -24.555461 | -2.31 | -1.69 |
+|iter:   6| 12:38:51 |  -24.556846 | -2.96 | -2.23 |
+|iter:   7| 12:38:52 |  -24.556786c| -4.74 | -3.39 |
+|iter:   8| 12:38:53 |  -24.556789c| -5.63 | -3.87 |
+|iter:   9| 12:38:54 |  -24.556789c| -7.20 | -4.56 |
+|iter:  10| 12:38:56 |  -24.556789c| -8.08c| -5.18 |
+|iter:  11| 12:38:57 |  -24.556789c| -8.59c| -5.59 |
+|iter:  12| 12:38:59 |  -24.556789c| -8.28c| -6.50c|
+
+Converged in 12 steps
+SCF loop duration: 16.085 s (1.340 s/step)
+Energy contributions relative to reference atoms: (reference = -1077.588764)
+
+Energy contributions:
+  Kinetic:           22.037617
+  Coulomb:          -25.130045
+  Zero:               0.018561
+  External:           0.000000
+  Xc:               -21.482922
+  Entropy:           -0.000000
+  Spinorbit:          0.000000
+  -----------------------------
+  Free energy:      -24.556789
+  Extrapolated:     -24.556789
+
+dipole moment: (0.000001, 0.000001, 0.000001)  # |e|*Ang
+
+
+Fermi level: -5.550
+Eigenvalues  # (at kpt = [0.000, 0.000, 0.000])
+| band index |      eig [eV] | occ [0-2] |
+|------------|---------------|-----------|
+|          0 |       -17.061 |     2.000 |
+|          1 |        -8.727 |     2.000 |
+|          2 |        -8.727 |     2.000 |
+|          3 |        -8.727 |     2.000 |
+|          4 |         0.406 |     0.000 |
+|          5 |         5.732 |     0.000 |
+|          6 |         5.732 |     0.000 |
+|          7 |         5.732 |     0.000 |
+
+
+Gap: 9.132 eV
+Transition (v -> c):
+  (s=0, k=0, n=3, [0.00, 0.00, 0.00]) -> (s=0, k=0, n=4, [0.00, 0.00, 0.00])
+No difference between direct/indirect transitions
