@@ -1,0 +1,4 @@
+fix_tauclip_MGGA_X_LAK       NOT converged              niter 40  last: |iter:  40| 13:03:19 |  -24.556784c| -2.67 | -3.97 |
+fix_cut6_MGGA_X_LAK          converged E=-24.556787     niter 12  last: |iter:  12| 13:03:33 |  -24.556787c| -8.02c| -6.09c|
+fix_cut5_MGGA_X_LAK          converged E=-24.556787     niter 12  last: |iter:  12| 13:03:47 |  -24.556787c| -8.02c| -6.09c|
+fix_cut4_MGGA_X_LAK          converged E=-24.556785     niter 12  last: |iter:  12| 13:04:02 |  -24.556785c| -7.75c| -6.15c|

@@ -1,0 +1,7 @@
+fix_stock_MGGA_X_LAK_800_g36 NOT converged              niter 40  last: |iter:  40| 13:05:28 |  -24.556632c| -2.97 | -4.12 |
+fix_cut6_MGGA_X_LAK_800_g36  converged E=-24.556633     niter 12  last: |iter:  12| 13:05:44 |  -24.556633c| -8.38c| -6.29c|
+fix_stock_MGGA_X_LAK_500     NOT converged              niter 40  last: |iter:  40| 13:06:10 |  -24.518630c| -2.61 | -3.65 |
+fix_cut6_MGGA_X_LAK_500      converged E=-24.518995     niter 12  last: |iter:  12| 13:06:19 |  -24.518995c| -8.34c| -6.41c|
+fix_stock_MGGA_X_R2SCAN_800  converged E=-24.858047     niter 12  last: |iter:  12| 13:06:27 |  -24.858047c| -7.66c| -6.12c|
+fix_cut6_MGGA_X_R2SCAN_800   converged E=-24.858343     niter 11  last: |iter:  11| 13:06:35 |  -24.858343c| -8.60c| -6.05c|
+fix_cut6_TPSS_800            NOT converged              niter 40  last: |iter:  40| 13:07:27 |-792081562636011834833941192245248.000000 |+60.90 | -1.44 |

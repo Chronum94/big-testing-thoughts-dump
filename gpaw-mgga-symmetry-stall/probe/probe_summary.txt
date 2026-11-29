@@ -1,0 +1,6 @@
+nt,tau,D NOT converged
+nt,D NOT converged
+tau converged
+nt NOT converged
+D converged
+none converged

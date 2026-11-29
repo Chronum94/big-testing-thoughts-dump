@@ -1,0 +1,90 @@
+stock NOT converged
+nt      max|X_k-X_k-1|/max|X| 7.00e-06  max|X_k-X_k-2|/max|X| 5.32e-06
+   n[1e-01,inf) pts   1028 share 85.6% max 2.0e-06
+   n[1e-02,1e-01) pts   3832 share 12.1% max 7.8e-07
+   n[1e-03,1e-02) pts   7216 share  1.6% max 2.1e-07
+   n[1e-04,1e-03) pts  11264 share  0.5% max 1.3e-07
+   n[1e-05,1e-04) pts  14000 share  0.1% max 3.3e-08
+   n[0e+00,1e-05) pts   5445 share  0.3% max 1.9e-07
+tau     max|X_k-X_k-1|/max|X| 4.43e-04  max|X_k-X_k-2|/max|X| 1.97e-05
+   n[1e-01,inf) pts   1028 share 82.5% max 5.1e-04
+   n[1e-02,1e-01) pts   3832 share  6.9% max 3.9e-05
+   n[1e-03,1e-02) pts   7216 share  1.8% max 1.7e-05
+   n[1e-04,1e-03) pts  11264 share  0.5% max 6.8e-06
+   n[1e-05,1e-04) pts  14000 share  0.2% max 6.0e-06
+   n[0e+00,1e-05) pts   5445 share  4.5% max 7.7e-05
+vt      max|X_k-X_k-1|/max|X| 1.66e-01  max|X_k-X_k-2|/max|X| 3.50e-02
+   n[1e-01,inf) pts   1028 share  0.0% max 1.6e-02
+   n[1e-02,1e-01) pts   3832 share  0.8% max 3.9e-02
+   n[1e-03,1e-02) pts   7216 share 19.6% max 3.2e-01
+   n[1e-04,1e-03) pts  11264 share 60.4% max 4.7e-01
+   n[1e-05,1e-04) pts  14000 share 18.4% max 2.0e-01
+   n[0e+00,1e-05) pts   5445 share  0.7% max 5.6e-02
+dedtau  max|X_k-X_k-1|/max|X| 2.55e+01  max|X_k-X_k-2|/max|X| 9.54e-02
+   n[1e-01,inf) pts   1028 share  0.0% max 3.7e-03
+   n[1e-02,1e-01) pts   3832 share  0.0% max 7.0e-03
+   n[1e-03,1e-02) pts   7216 share  0.1% max 1.1e-01
+   n[1e-04,1e-03) pts  11264 share  0.5% max 1.8e-01
+   n[1e-05,1e-04) pts  14000 share  0.1% max 5.8e-02
+   n[0e+00,1e-05) pts   5445 share 18.5% max 3.1e+00
+worst dedtau flip at grid index (np.int64(17), np.int64(0), np.int64(0)) of (35, 35, 35) nt there -1.5726269767674777e-06 tau there 0.0001673152000320886
+pulay08 NOT converged
+nt      max|X_k-X_k-1|/max|X| 1.66e-05  max|X_k-X_k-2|/max|X| 1.87e-05
+   n[1e-01,inf) pts   1028 share 71.6% max 4.9e-06
+   n[1e-02,1e-01) pts   3832 share 25.2% max 2.7e-06
+   n[1e-03,1e-02) pts   7216 share  2.5% max 4.7e-07
+   n[1e-04,1e-03) pts  11264 share  0.6% max 2.6e-07
+   n[1e-05,1e-04) pts  13916 share  0.1% max 1.1e-07
+   n[0e+00,1e-05) pts   5529 share  0.1% max 2.2e-07
+tau     max|X_k-X_k-1|/max|X| 3.98e-04  max|X_k-X_k-2|/max|X| 2.65e-06
+   n[1e-01,inf) pts   1028 share 79.4% max 4.6e-04
+   n[1e-02,1e-01) pts   3832 share  8.0% max 3.4e-05
+   n[1e-03,1e-02) pts   7216 share  2.2% max 1.7e-05
+   n[1e-04,1e-03) pts  11264 share  0.6% max 6.5e-06
+   n[1e-05,1e-04) pts  13916 share  0.3% max 5.9e-06
+   n[0e+00,1e-05) pts   5529 share  5.3% max 7.7e-05
+vt      max|X_k-X_k-1|/max|X| 1.34e-01  max|X_k-X_k-2|/max|X| 2.47e-02
+   n[1e-01,inf) pts   1028 share  0.1% max 1.7e-02
+   n[1e-02,1e-01) pts   3832 share  0.8% max 6.0e-02
+   n[1e-03,1e-02) pts   7216 share 20.0% max 3.0e-01
+   n[1e-04,1e-03) pts  11264 share 58.7% max 3.8e-01
+   n[1e-05,1e-04) pts  13916 share 19.5% max 2.2e-01
+   n[0e+00,1e-05) pts   5529 share  0.9% max 3.2e-02
+dedtau  max|X_k-X_k-1|/max|X| 1.00e+00  max|X_k-X_k-2|/max|X| 2.60e-03
+   n[1e-01,inf) pts   1028 share  0.0% max 2.3e-03
+   n[1e-02,1e-01) pts   3832 share  0.0% max 8.0e-03
+   n[1e-03,1e-02) pts   7216 share  0.1% max 6.3e-02
+   n[1e-04,1e-03) pts  11264 share  0.5% max 1.4e-01
+   n[1e-05,1e-04) pts  13916 share  0.1% max 7.3e-02
+   n[0e+00,1e-05) pts   5529 share 18.5% max 3.1e+00
+worst dedtau flip at grid index (np.int64(17), np.int64(0), np.int64(0)) of (35, 35, 35) nt there -1.6884055810464524e-06 tau there -2.6816478971581336e-05
+pulay02 NOT converged
+nt      max|X_k-X_k-1|/max|X| 2.44e-05  max|X_k-X_k-2|/max|X| 1.37e-05
+   n[1e-01,inf) pts   1028 share 77.4% max 7.2e-06
+   n[1e-02,1e-01) pts   3832 share 15.8% max 2.7e-06
+   n[1e-03,1e-02) pts   7216 share  3.7% max 6.5e-07
+   n[1e-04,1e-03) pts  11264 share  1.8% max 4.4e-07
+   n[1e-05,1e-04) pts  14000 share  0.4% max 2.5e-07
+   n[0e+00,1e-05) pts   5445 share  0.9% max 1.1e-06
+tau     max|X_k-X_k-1|/max|X| 3.79e-04  max|X_k-X_k-2|/max|X| 1.87e-05
+   n[1e-01,inf) pts   1028 share 77.8% max 4.3e-04
+   n[1e-02,1e-01) pts   3832 share  8.4% max 3.5e-05
+   n[1e-03,1e-02) pts   7216 share  2.3% max 1.6e-05
+   n[1e-04,1e-03) pts  11264 share  0.6% max 6.7e-06
+   n[1e-05,1e-04) pts  14000 share  0.3% max 6.1e-06
+   n[0e+00,1e-05) pts   5445 share  5.8% max 7.7e-05
+vt      max|X_k-X_k-1|/max|X| 1.66e-01  max|X_k-X_k-2|/max|X| 2.61e-02
+   n[1e-01,inf) pts   1028 share  0.0% max 1.6e-02
+   n[1e-02,1e-01) pts   3832 share  0.7% max 3.4e-02
+   n[1e-03,1e-02) pts   7216 share 17.2% max 2.9e-01
+   n[1e-04,1e-03) pts  11264 share 61.8% max 4.7e-01
+   n[1e-05,1e-04) pts  14000 share 19.7% max 2.1e-01
+   n[0e+00,1e-05) pts   5445 share  0.6% max 3.7e-02
+dedtau  max|X_k-X_k-1|/max|X| 1.00e+00  max|X_k-X_k-2|/max|X| 2.19e-03
+   n[1e-01,inf) pts   1028 share  0.0% max 2.9e-03
+   n[1e-02,1e-01) pts   3832 share  0.0% max 5.3e-03
+   n[1e-03,1e-02) pts   7216 share  0.1% max 1.1e-01
+   n[1e-04,1e-03) pts  11264 share  0.5% max 1.8e-01
+   n[1e-05,1e-04) pts  14000 share  0.1% max 5.9e-02
+   n[0e+00,1e-05) pts   5445 share 18.5% max 3.1e+00
+worst dedtau flip at grid index (np.int64(17), np.int64(0), np.int64(0)) of (35, 35, 35) nt there -1.5129409495275255e-06 tau there -2.6779707059472456e-05

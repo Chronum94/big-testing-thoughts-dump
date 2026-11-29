@@ -1,0 +1,12 @@
+n=1e-06 s=0.0  LAK: max|dV/da|  9.32e+00  turning pts    3   r2SCAN: max|dV/da|  6.43e+00  turning pts    2
+n=1e-06 s=1.0  LAK: max|dV/da|  2.22e+03  turning pts    3   r2SCAN: max|dV/da|  5.28e+00  turning pts    2
+n=1e-06 s=3.0  LAK: max|dV/da|  1.41e+03  turning pts    2   r2SCAN: max|dV/da|  2.55e+00  turning pts    2
+n=1e-05 s=0.0  LAK: max|dV/da|  4.12e+00  turning pts    3   r2SCAN: max|dV/da|  2.22e+00  turning pts    2
+n=1e-05 s=1.0  LAK: max|dV/da|  6.84e+02  turning pts    3   r2SCAN: max|dV/da|  1.61e+00  turning pts    2
+n=1e-05 s=3.0  LAK: max|dV/da|  5.03e+02  turning pts    5   r2SCAN: max|dV/da|  5.93e-01  turning pts    3
+n=1e-04 s=0.0  LAK: max|dV/da|  2.04e+00  turning pts    3   r2SCAN: max|dV/da|  7.56e-01  turning pts    3
+n=1e-04 s=1.0  LAK: max|dV/da|  5.47e+01  turning pts    3   r2SCAN: max|dV/da|  4.21e-01  turning pts    3
+n=1e-04 s=3.0  LAK: max|dV/da|  9.01e+01  turning pts    3   r2SCAN: max|dV/da|  2.67e-01  turning pts    1
+n=1e-03 s=0.0  LAK: max|dV/da|  8.69e-01  turning pts    3   r2SCAN: max|dV/da|  2.49e-01  turning pts    3
+n=1e-03 s=1.0  LAK: max|dV/da|  6.91e+01  turning pts    3   r2SCAN: max|dV/da|  1.42e-01  turning pts    1
+n=1e-03 s=3.0  LAK: max|dV/da|  1.42e+02  turning pts    3   r2SCAN: max|dV/da|  1.86e-01  turning pts    1
