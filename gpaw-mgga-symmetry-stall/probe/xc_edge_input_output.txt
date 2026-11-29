@@ -1,0 +1,4 @@
+MGGA_X_LAK     mu(tau=-4.3e-5)     32.417   mu(tau=+1.8e-4)      0.000
+MGGA_C_LAK     mu(tau=-4.3e-5)   -147.301   mu(tau=+1.8e-4)     -0.000
+MGGA_X_R2SCAN  mu(tau=-4.3e-5)     64.323   mu(tau=+1.8e-4)      0.000
+MGGA_C_R2SCAN  mu(tau=-4.3e-5)   -135.258   mu(tau=+1.8e-4)     -0.000

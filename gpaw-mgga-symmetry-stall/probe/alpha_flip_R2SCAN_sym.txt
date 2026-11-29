@@ -1,0 +1,24 @@
+fine grid (70, 70, 70), 343000 points
+points with n < 0: 565  share of |d mu|^2: 0.0%
+points where sign(alpha) flips between the two iterates: 102  share of |d mu|^2: 80.2%
+  n in [-inf,0e+00): pts     565  alpha-sign flips      0  share of |d mu|^2   0.0%
+  n in [0e+00,1e-08): pts       0  alpha-sign flips      0  share of |d mu|^2   0.0%
+  n in [1e-08,1e-06): pts    2240  alpha-sign flips      0  share of |d mu|^2   0.0%
+  n in [1e-06,1e-04): pts  151786  alpha-sign flips    102  share of |d mu|^2 100.0%
+  n in [1e-04,inf): pts  188409  alpha-sign flips      0  share of |d mu|^2   0.0%
+top |d mu| points: n, s, alpha(k-1), alpha(k), mu(k-1), mu(k)
+  (np.int64(58), np.int64(65), np.int64(17)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(5), np.int64(58), np.int64(53)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(58), np.int64(5), np.int64(53)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(5), np.int64(12), np.int64(17)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(12), np.int64(65), np.int64(53)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(12), np.int64(5), np.int64(17)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(65), np.int64(12), np.int64(53)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(65), np.int64(58), np.int64(17)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(53), np.int64(5), np.int64(58)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(5), np.int64(17), np.int64(12)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(65), np.int64(17), np.int64(58)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+  (np.int64(5), np.int64(53), np.int64(58)) n  1.09e-05  s 2.15e+00  alpha -5.97e-01 ->  1.66e+00  mu  0.078 ->  0.577
+s at (35, 0, 0): 4.25e-04  sigma 1.49e-32
+at (35, 0, 0): n -3.01e-06 -> -3.01e-06  tau -1.71e-05 -> -1.71e-05  mu -70.935 -> -70.935
+min mu -70.94 / -70.94; points with tau < 0: 14399 / 14399; points with 1 + mu < 0: 3 / 3

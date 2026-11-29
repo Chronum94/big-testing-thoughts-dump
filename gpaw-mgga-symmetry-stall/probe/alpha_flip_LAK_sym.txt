@@ -1,0 +1,24 @@
+fine grid (70, 70, 70), 343000 points
+points with n < 0: 565  share of |d mu|^2: 99.5%
+points where sign(alpha) flips between the two iterates: 5001  share of |d mu|^2: 99.7%
+  n in [-inf,0e+00): pts     565  alpha-sign flips      3  share of |d mu|^2  99.5%
+  n in [0e+00,1e-08): pts       0  alpha-sign flips      0  share of |d mu|^2   0.0%
+  n in [1e-08,1e-06): pts    2258  alpha-sign flips     30  share of |d mu|^2   0.0%
+  n in [1e-06,1e-04): pts  152680  alpha-sign flips   2964  share of |d mu|^2   0.1%
+  n in [1e-04,inf): pts  187497  alpha-sign flips   2004  share of |d mu|^2   0.4%
+top |d mu| points: n, s, alpha(k-1), alpha(k), mu(k-1), mu(k)
+  (np.int64(35), np.int64(0), np.int64(0)) n -3.03e-06  s 4.23e-04  alpha -7.06e+11 ->  2.85e+12  mu -114.884 -> -0.000
+  (np.int64(0), np.int64(35), np.int64(0)) n -3.03e-06  s 1.52e-04  alpha -7.06e+11 ->  2.85e+12  mu -114.884 -> -0.000
+  (np.int64(0), np.int64(0), np.int64(35)) n -3.03e-06  s 1.57e-04  alpha -7.06e+11 ->  2.85e+12  mu -114.884 -> -0.000
+  (np.int64(30), np.int64(57), np.int64(10)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(40), np.int64(57), np.int64(60)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(13), np.int64(40), np.int64(10)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(13), np.int64(30), np.int64(60)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(57), np.int64(40), np.int64(60)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(57), np.int64(30), np.int64(10)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(30), np.int64(13), np.int64(60)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(40), np.int64(13), np.int64(10)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+  (np.int64(30), np.int64(10), np.int64(57)) n  3.40e-04  s 5.26e+00  alpha  4.84e-01 -> -4.70e-01  mu  0.351 ->  0.000
+s at (35, 0, 0): 4.23e-04  sigma 1.48e-32
+at (35, 0, 0): n -3.03e-06 -> -3.03e-06  tau -4.37e-05 ->  1.76e-04  mu -114.884 -> -0.000
+min mu -0.01 / -114.88; points with tau < 0: 14264 / 14891; points with 1 + mu < 0: 0 / 3

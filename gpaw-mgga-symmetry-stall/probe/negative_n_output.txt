@@ -1,0 +1,31 @@
+MGGA_X_R2SCAN+MGGA_C_R2SCAN, symmetry default: last SCF iteration
+  nt after mixing (coarse)       min -1.65e-06   negative points     78 / 42875
+  nt to libxc (fine)             min -3.01e-06   negative points    565 / 343000
+  tau to libxc (fine)            min -3.45e-05   negative points  14399 / 343000
+  nt valence (coarse)            min  1.28e-07   negative points      0 / 42875
+  nct pseudo-core (coarse)       min -5.71e-06   negative points  20858 / 42875
+  nt valence + core (coarse)     min -1.71e-06   negative points     78 / 42875
+  tauct pseudo-core (coarse)     min -7.63e-05   negative points  20874 / 42875
+  tau valence (coarse)           min  5.04e-07   negative points      0 / 42875
+  nt after symmetrize (coarse)   min -1.65e-06   negative points     78 / 42875
+SCF: KohnShamConvergenceError
+MGGA_X_LAK+MGGA_C_LAK, symmetry default: last SCF iteration
+  nt after mixing (coarse)       min -1.58e-06   negative points     90 / 42875
+  nt to libxc (fine)             min -3.03e-06   negative points    565 / 343000
+  tau to libxc (fine)            min -3.46e-05   negative points  14216 / 343000
+  nt valence (coarse)            min  1.24e-07   negative points      0 / 42875
+  nct pseudo-core (coarse)       min -5.71e-06   negative points  20858 / 42875
+  nt valence + core (coarse)     min -1.59e-06   negative points    106 / 42875
+  tauct pseudo-core (coarse)     min -7.63e-05   negative points  20874 / 42875
+  tau valence (coarse)           min  4.41e-07   negative points      0 / 42875
+  nt after symmetrize (coarse)   min -1.58e-06   negative points     90 / 42875
+MGGA_X_LAK+MGGA_C_LAK, symmetry off: last SCF iteration
+  nt after mixing (coarse)       min -1.78e-06   negative points    106 / 42875
+  nt to libxc (fine)             min -3.08e-06   negative points    629 / 343000
+  tau to libxc (fine)            min -4.45e-05   negative points  14919 / 343000
+  nt valence (coarse)            min  1.19e-07   negative points      0 / 42875
+  nct pseudo-core (coarse)       min -5.71e-06   negative points  20858 / 42875
+  nt valence + core (coarse)     min -1.78e-06   negative points    106 / 42875
+  tauct pseudo-core (coarse)     min -7.63e-05   negative points  20874 / 42875
+  tau valence (coarse)           min  4.36e-07   negative points      0 / 42875
+  nt after symmetrize (coarse)   min -1.78e-06   negative points    106 / 42875

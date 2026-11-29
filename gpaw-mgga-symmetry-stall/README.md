@@ -2,14 +2,14 @@
 
 ## Problem
 
-CH4 (24 symmetry operations), 2 Å vacuum, PW 800 eV, 35³ grid, all other `gpaw.dft` settings default
-(PPCG, MSR1 mixer). LAK falls into a period-2 cycle and never converges:
+CH4 (24 symmetry operations), 2 Å vacuum, PW 800 eV, 35³ grid, other `gpaw.dft` settings default
+(PPCG, MSR1). LAK enters a period-2 cycle:
 
-- the energy alternates between −24.556784 and −24.557787 eV every iteration;
+- the energy alternates between −24.556784 and −24.557787 eV;
 - the eigenstate residual alternates between 10^−2.67 and 10^−2.16.
 
-The energy column shows "c" because the criterion is 0.5 meV per electron (4 meV here). With
-`symmetry='off'` the same run converges in 12 iterations to −24.556789 eV. r2SCAN converges either way.
+The "c" flag on the energy is set because the criterion is 4 meV here. `symmetry='off'` converges in
+12 iterations to −24.556789 eV. r2SCAN converges with symmetry on.
 
 ## Reproduce
 
@@ -19,100 +19,105 @@ OMP_NUM_THREADS=1 python mwe.py    # serial, ~3 min
 
 | case | result |
 |---|---|
-| LAK, symmetry on | not converged in 40 iterations (2-cycle) |
+| LAK, symmetry on | not converged in 40 iterations |
 | LAK, `symmetry='off'` | converged |
 | r2SCAN, symmetry on | converged |
-| TPSS, symmetry on / off | diverges (separate problem, see below) |
+| TPSS, symmetry on / off | diverges (unrelated, see end) |
 
 GPAW master d1337a4ced (26.7.1b1, new code path), libxc master a44ece69, ASE 3.30.0, numpy 2.4.6,
 Python 3.11. Also reproduces on 8 MPI ranks and with Davidson.
 
 ## Cause
 
-LAK's ∂e/∂τ is exactly zero for α ≤ 0 and finite for α > 0. GPAW does not mix τ̃, so vacuum points
-where α is near zero switch between the two values every iteration. Symmetrizing ñ changes α at
-those points enough to start the cycle on some grids.
+1. The pseudo-core densities ñ_c and τ̃_c are negative over about half the cell. This is ringing in
+   their plane-wave representation. The valence parts Σf|ψ̃|² and ½Σf|∇ψ̃|² are positive everywhere.
+2. Far from the atoms the ringing is larger than the valence tail, so ñ < 0 at 565 of 343,000
+   fine-grid points (the cell-edge midpoints between periodic images), and τ̃ < 0 at about 14,000.
+3. GPAW clips n to 10⁻¹⁰ before calling libxc, but passes σ and τ unchanged (`c/xc/libxc.cpp:295`).
+4. With symmetry, the cell-edge points map onto themselves, so ∇ñ = 0 there and σ ≈ 10⁻³².
+   libxc then sees n = 10⁻¹⁰, s ≈ 0, τ < 0 and returns μ = ∂e/∂τ = −115 (LAK) or −71 (r2SCAN).
+5. GPAW's τ is ½Σf|∇ψ|², so the kinetic operator is −½∇·((1 + μ)∇). At those points 1 + μ ≪ 0.
+6. τ̃ is not mixed. Under LAK, the cell-edge points alternate between τ̃ = −4.4×10⁻⁵ (μ = −115) and
+   +1.8×10⁻⁴ (μ = 0). Under r2SCAN they stay at μ = −71 and the SCF converges.
+7. Without symmetry, round-off leaves σ ≈ 10⁻²⁰. Divided by the clipped n, that gives s ≈ 400,
+   where μ ≈ 0. The bad input is still there, but its effect is hidden.
 
-Scripts and outputs are in `probe/`. Each case takes about 40 s serially.
+## Evidence
 
-**1. Symmetrizing ñ alone causes it** (`probe_sym.py`, `probe_summary.txt`). For a Γ-only molecule
-the symmetry operations are used only in `Density.symmetrize`, which projects ñ, τ̃ and D_asii.
+All scripts are in `probe/`, with their output next to them. Each case takes about 40 s serially.
 
-| symmetrized | result |
-|---|---|
-| ñ, τ̃, D (stock) | 2-cycle |
-| ñ, D | 2-cycle |
-| ñ | 2-cycle |
-| τ̃ | converged, 12 iterations |
-| D | converged, 12 iterations |
-| none | converged, 12 iterations |
+**Sign of ñ and τ̃ at each stage** (`probe_negative_n.py`, `negative_n_output.txt`). The rows are
+identical in the r2SCAN, LAK-with-symmetry and LAK-without-symmetry runs, except where a range is
+given:
 
-Before projection, ñ is asymmetric by 1.6×10⁻⁶ (relative norm) and τ̃ by 1.7×10⁻⁵.
+| stage | min | negative points |
+|---|---|---|
+| valence ñ (coarse grid) | +1.2×10⁻⁷ | 0 / 42,875 |
+| pseudo-core ñ_c (coarse) | −5.7×10⁻⁶ | 20,858 |
+| ñ, valence + core (coarse) | −1.7×10⁻⁶ | 78–106 |
+| ñ passed to libxc (fine) | −3.0×10⁻⁶ | 565–629 / 343,000 |
+| valence τ̃ (coarse) | +4.4×10⁻⁷ | 0 |
+| pseudo-core τ̃_c (coarse) | −7.6×10⁻⁵ | 20,874 |
+| τ̃ passed to libxc (fine) | −3.5×10⁻⁵ | ~14,000–15,000 |
 
-**2. The cycle is in τ̃ and ∂e/∂τ in the vacuum** (`probe_trace.py`, `trace_summary.txt`).
+**Where the μ flip happens** (`probe_alpha_flip.py`; outputs `alpha_flip_LAK_sym.txt`,
+`alpha_flip_LAK_off.txt`, `alpha_flip_R2SCAN_sym.txt`). Fine-grid point (35, 0, 0):
 
-- The largest flip in ∂e/∂τ is at a cell-face point between periodic images, grid index (17, 0, 0).
-  There ñ = −1.6×10⁻⁶ and τ̃ swings between +1.7×10⁻⁴ and −2.7×10⁻⁵.
-- Points with ñ < 10⁻⁵ carry 18.5 % of the ∂e/∂τ flip.
-- The Pulay mixer at β = 0.08 and 0.02 gives the same cycle. The mixer handles only ñ and D_asii
-  (`gpaw/mixer/multi.py`); τ̃ is recomputed from the wave functions each iteration.
+| run | σ | s | τ̃ | μ | share of the flip at ñ < 0 |
+|---|---|---|---|---|---|
+| LAK, symmetry on | 1.5×10⁻³² | 4×10⁻⁴ | −4.4×10⁻⁵ ↔ +1.8×10⁻⁴ | −115 ↔ 0 | 99.5 % |
+| LAK, symmetry off | 1.5×10⁻²⁰ | 420 | −4.4×10⁻⁵ | 0 | none (no cycle) |
+| r2SCAN, symmetry on | 1.5×10⁻³² | 4×10⁻⁴ | −1.7×10⁻⁵ | −71 | none (no cycle) |
 
-**3. libxc LAK: ∂e/∂τ has a step at α = 0** (`xc_alpha_sign.py`). μ = ∂e/∂τ in Ha·bohr² at
-n = 10⁻⁶, s = 1:
+**libxc at the cell-edge input** (`xc_edge_input.py`): n = 10⁻¹⁰ and σ = 10⁻³¹ in all four rows.
 
-| functional | α = −10⁻⁶ | α = 0 | α = 10⁻¹⁰ | α = 10⁻² |
-|---|---|---|---|---|
-| LAK x | 0 | 0 | 1.473 | 1.530 |
-| LAK c | 0 | 0 | −3.690 | −3.764 |
-| r2SCAN x | 2.235 | 2.235 | 2.235 | 2.265 |
-| r2SCAN c | −3.120 | −3.120 | −3.120 | −3.165 |
+| functional | μ at τ = −4.3×10⁻⁵ | μ at τ = +1.8×10⁻⁴ |
+|---|---|---|
+| LAK x | 32.4 | 0 |
+| LAK c | −147.3 | 0 |
+| r2SCAN x | 64.3 | 0 |
+| r2SCAN c | −135.3 | 0 |
 
-- The energy density is continuous, so e(τ) has a kink at τ = τ_W, consistent with α being floored at
-  zero.
-- At fixed s and α, exchange μ scales exactly as n^(−1/3) (`xc_tail_scaling.py`). The step is
-  therefore largest at low density.
-- In real exponential tails s grows as n^(−1/3), and μ is small there for both functionals. The
-  dangerous points have low n and low s, such as density saddles between periodic images. A small
-  box has many of them.
-- GPAW's τ = ½ Σ f |∇ψ|², so the kinetic operator is −½∇·((1 + μ)∇). At n = 10⁻⁶, s = 1, LAK gives
-  1 + μ = 1 for α ≤ 0 and −1.2 for α > 0. The local kinetic coefficient changes sign across the step.
-- GPAW clips n to 10⁻¹⁰ before libxc but passes σ and τ unchanged (`c/xc/libxc.cpp:295`), and
-  disables libxc's Fermi-hole-curvature check. In the vacuum, α is effectively noise around zero.
+**Which projection matters** (`probe_sym.py`, `probe_summary.txt`): symmetrizing only ñ reproduces
+the cycle, while symmetrizing only τ̃ or only D_asii converges. Only ∇ñ enters σ.
 
-**4. Grid dependence.** τ_W = |∇ñ|²/8ñ is very sensitive to ñ where ñ is small, so the
-ñ projection decides which vacuum points land near α = 0. The stall is non-monotonic in the grid:
-at 800 eV, 35³ and 36³ stall while 30³ and 40³–70³ converge; at 500 eV, 28³ stalls.
+**The mixer is not involved** (`probe_trace.py`, `trace_summary.txt`): the Pulay mixer at β = 0.08
+and 0.02 cycles the same way. The mixer acts on ñ and D_asii, never on τ̃.
+
+**Secondary: LAK has a kink in e(τ)** (`xc_alpha_sign.py`). LAK's μ is exactly 0 for α ≤ 0 and finite
+for α > 0. At n = 10⁻⁶, s = 1 it is 1.47 (exchange) and −3.69 (correlation) just above zero; r2SCAN is
+smooth there. The points where this kink switches carry less than 0.5 % of the flip, and the
+workaround below does not touch them.
 
 ## Workaround tested
 
-Zero ∂e/∂τ where ñ < 10⁻⁶ (`probe_fix.py`, `fix_summary.txt`, `valid_summary.txt`):
+Set μ = 0 where ñ < 10⁻⁶ (`probe_fix.py`, `fix_summary.txt`, `valid_summary.txt`):
 
-| case | stock | ∂e/∂τ = 0 where ñ < 10⁻⁶ |
+| case | stock | μ = 0 where ñ < 10⁻⁶ |
 |---|---|---|
-| LAK, 800 eV, 35³ | 2-cycle | converged, 12 iterations, 2 µeV from `symmetry='off'` |
-| LAK, 800 eV, 36³ | 2-cycle | converged, 12 iterations |
-| LAK, 500 eV, 28³ | 2-cycle | converged, 12 iterations |
+| LAK, 800 eV, 35³ | cycle | converged in 12 iterations, 2 µeV from `symmetry='off'` |
+| LAK, 800 eV, 36³ | cycle | converged in 12 iterations |
+| LAK, 500 eV, 28³ | cycle | converged in 12 iterations |
 | r2SCAN, 800 eV | converged | converged, E shifted by 0.3 meV |
-| TPSS, 800 eV | diverges | diverges |
 
-The 0.3 meV shift comes from changing μ in H but not in E. A consistent version would blend e itself
-(see below). Clipping τ̃ ≥ 10⁻⁷ every iteration does not help.
-
-TPSS has a separate problem: ∂e/∂τ ≈ 3×10⁵ as τ → 0, a 1/τ singularity.
+The 0.3 meV shift comes from changing μ in H but not e in E. Clipping τ̃ ≥ 10⁻⁷ every iteration does
+not help.
 
 ## Possible fixes
 
-- libxc: continue LAK to α < 0 with its own α → 0⁺ expansion, so that ∂e/∂τ is continuous. The
-  exchange switching function is f_x(α) = 1 − 0.336 α + O(α²) near 0⁺. A softplus clamp of α also works.
-- GPAW: in low density, blend the functional smoothly toward its α = 0 form, e.g.
-  e = S(ñ) e(ñ, σ, τ̃) + (1 − S(ñ)) e(ñ, σ, α = 0). Include S′(ñ) in v_xc so that E, v and μ stay
-  consistent. μ then goes to zero in the vacuum and 1 + μ stays positive.
-- GPAW: mix τ̃ together with ñ and D_asii.
-- Users: `symmetry='off'`.
+- **Sanitize the libxc input.** Treat ñ ≤ n_min as vacuum, with e = v = μ = 0 or a smooth blend to that
+  limit, applied to e as well so that E, v and μ stay consistent. Today n is clipped while σ and τ are
+  not.
+- **Keep the pseudo-cores non-negative.** Evaluate ñ_c and τ̃_c in real space from the radial splines,
+  or clip them to ≥ 0 and renormalize.
+- **Mix τ̃** together with ñ and D_asii.
+- **libxc:** make LAK's μ continuous across α = 0. Near 0⁺, f_x(α) = 1 − 0.336 α + O(α²).
+- **Users:** `symmetry='off'` avoids the trigger, but the bad input remains.
 
 ## Ruled out
 
 - Eigensolver: PPCG and Davidson behave the same.
 - Gradient: finite-difference stencils of range 1–4 and an exact FFT gradient behave the same.
-- libxc MR !880, an earlier α ≈ 0 fix: no change.
-- α < 0 fraction: about 7 % of fine-grid points have τ < τ_W on both stalling and converging grids.
+- libxc MR !880: no change.
+
+TPSS diverges with or without symmetry. Its μ ≈ 3×10⁵ as τ → 0, a separate 1/τ singularity.
