@@ -1,0 +1,2 @@
+libxc TPSS stock, symmetry default: NOT converged
+libxc TPSS stock, symmetry off: converged E = -25.983866

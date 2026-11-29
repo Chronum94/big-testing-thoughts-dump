@@ -1,0 +1,4 @@
+coreclip renorm False mask 1e-10 MGGA_X_LAK     sym default: converged E=-24.551651       niter 12 | fine grid: min n -1.6e-07 (12 < 0), min tau -1.5e-05 (1826 < 0)
+coreclip renorm False mask 1e-10 MGGA_X_R2SCAN  sym default: converged E=-24.853115       niter 11 | fine grid: min n -1.4e-07 (12 < 0), min tau -1.5e-05 (1766 < 0)
+coreclip renorm False mask 1e-10 MGGA_X_TPSS    sym default: converged E=-25.984750       niter 12 | fine grid: min n -8.5e-08 (12 < 0), min tau -1.5e-05 (1454 < 0)
+coreclip renorm False mask 1e-10 TPSS           sym default: NOT converged                niter 40 | fine grid: min n -1.2e+00 (18312 < 0), min tau -2.2e+01 (10474 < 0)

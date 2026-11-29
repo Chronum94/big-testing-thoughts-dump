@@ -1,0 +1,5 @@
+methane dimer stock  : E_int -26.144 meV  (AB -49.443027, A -24.708441, B -24.708441)
+methane dimer clipped: E_int -27.279 meV  (AB -49.433103, A -24.702912, B -24.702912)
+  shift AB: +9.924 meV
+  shift A: +5.529 meV
+  shift B: +5.529 meV

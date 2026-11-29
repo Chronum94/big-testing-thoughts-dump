@@ -1,0 +1,3 @@
+CH4 vacuum 2.0 A: stock -24.556789  clipped -24.551655  shift +5.134 meV
+CH4 vacuum 3.0 A: stock -24.704671  clipped -24.699044  shift +5.627 meV
+CH4 vacuum 4.0 A: stock -24.709836  clipped -24.704356  shift +5.480 meV

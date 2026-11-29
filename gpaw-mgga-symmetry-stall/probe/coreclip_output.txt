@@ -1,0 +1,8 @@
+coreclip mask None MGGA_X_LAK     sym default: converged E=-24.531659       niter 12 | fine grid: min n -1.5e-07 (12 < 0), min tau -1.5e-05 (1826 < 0)
+coreclip mask 1e-10 MGGA_X_LAK     sym default: converged E=-24.531659       niter 12 | fine grid: min n -1.5e-07 (12 < 0), min tau -1.5e-05 (1826 < 0)
+coreclip mask None MGGA_X_R2SCAN  sym default: converged E=-24.832671       niter 12 | fine grid: min n -1.4e-07 (12 < 0), min tau -1.5e-05 (1718 < 0)
+coreclip mask 1e-10 MGGA_X_R2SCAN  sym default: converged E=-24.832671       niter 12 | fine grid: min n -1.4e-07 (12 < 0), min tau -1.5e-05 (1718 < 0)
+coreclip mask None TPSS           sym default: NOT converged                niter 40 | fine grid: min n -1.2e+00 (16872 < 0), min tau -1.7e+01 (6452 < 0)
+coreclip mask 1e-10 TPSS           sym default: NOT converged                niter 40 | fine grid: min n -1.3e+00 (18090 < 0), min tau -2.4e+01 (13992 < 0)
+coreclip mask None MGGA_X_TPSS    sym default: NOT converged                niter 40 | fine grid: min n -7.6e-01 (14312 < 0), min tau -2.4e+01 (6527 < 0)
+coreclip mask 1e-10 MGGA_X_TPSS    sym default: converged E=-25.960960       niter 26 | fine grid: min n -8.0e-08 (12 < 0), min tau -1.5e-05 (1454 < 0)

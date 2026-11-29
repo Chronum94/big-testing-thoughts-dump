@@ -1,0 +1,18 @@
+SCF: KohnShamConvergenceError
+MGGA_X_TPSS+MGGA_C_TPSS mask None sym default
+call   0: max|mu| 4.352e+05 (mu  4.352e+05) at n  7.45e-04 s 9.47e-13 alpha -6.31e-01 tau -1.11e-05 | 1+mu<0 at 0 pts, nan 0
+call   1: max|mu| 5.734e+04 (mu  5.734e+04) at n  4.50e-05 s 2.31e-11 alpha -6.06e+01 tau -9.92e-06 | 1+mu<0 at 0 pts, nan 0
+call   2: max|mu| 6.580e+04 (mu  6.580e+04) at n  1.00e-03 s 2.36e-13 alpha -4.95e+02 tau -1.42e-02 | 1+mu<0 at 0 pts, nan 0
+call   3: max|mu| 2.430e+13 (mu  2.430e+13) at n  1.42e+02 s 8.53e-17 alpha -2.98e-04 tau -3.30e+00 | 1+mu<0 at 0 pts, nan 0
+call   4: max|mu| 2.388e+08 (mu  2.388e+08) at n  1.01e+00 s 4.44e-16 alpha -3.69e+00 tau -1.08e+01 | 1+mu<0 at 0 pts, nan 0
+call   5: max|mu| 2.769e+08 (mu  2.769e+08) at n  1.10e+00 s 4.21e-16 alpha -6.40e+00 tau -2.16e+01 | 1+mu<0 at 0 pts, nan 0
+call   6: max|mu| 4.484e+09 (mu  4.484e+09) at n  2.44e+00 s 5.13e-16 alpha -1.87e+00 tau -2.37e+01 | 1+mu<0 at 1 pts, nan 0
+call   7: max|mu| 1.084e+09 (mu  1.084e+09) at n  2.09e+00 s 3.19e-16 alpha -1.73e+00 tau -1.69e+01 | 1+mu<0 at 0 pts, nan 0
+call   8: max|mu| 3.348e+08 (mu  3.348e+08) at n  2.04e+00 s 1.83e-16 alpha -2.55e+00 tau -2.40e+01 | 1+mu<0 at 0 pts, nan 0
+call   9: max|mu| 9.034e+08 (mu  9.034e+08) at n  2.00e+00 s 3.11e-16 alpha -2.36e+00 tau -2.15e+01 | 1+mu<0 at 0 pts, nan 0
+call  10: max|mu| 4.680e+08 (mu  4.680e+08) at n  1.92e+00 s 2.36e-16 alpha -1.28e+00 tau -1.09e+01 | 1+mu<0 at 0 pts, nan 0
+call  11: max|mu| 3.885e+08 (mu  3.885e+08) at n  1.86e+00 s 2.26e-16 alpha -1.97e+00 tau -1.60e+01 | 1+mu<0 at 0 pts, nan 0
+call  12: max|mu| 3.070e+08 (mu  3.070e+08) at n  1.92e+00 s 1.93e-16 alpha -2.96e+00 tau -2.52e+01 | 1+mu<0 at 0 pts, nan 0
+call  13: max|mu| 4.935e+08 (mu  4.935e+08) at n  2.00e+00 s 2.29e-16 alpha -2.63e+00 tau -2.40e+01 | 1+mu<0 at 0 pts, nan 0
+call  14: max|mu| 4.035e+08 (mu  4.035e+08) at n  1.88e+00 s 2.28e-16 alpha -2.67e+00 tau -2.19e+01 | 1+mu<0 at 0 pts, nan 0
+call  15: max|mu| 2.309e+08 (mu  2.309e+08) at n  1.90e+00 s 1.70e-16 alpha -2.62e+00 tau -2.19e+01 | 1+mu<0 at 0 pts, nan 0

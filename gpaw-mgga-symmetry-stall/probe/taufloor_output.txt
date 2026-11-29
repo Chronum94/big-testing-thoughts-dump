@@ -1,0 +1,3 @@
+mask n<1e-10 TPSS           800 eV grid default sym default taufloor True: converged E=-25.983863  niter 11
+mask n<1e-10 MGGA_X_TPSS    800 eV grid default sym default taufloor True: NOT converged  niter 40
+mask n<1e-10 MGGA_X_LAK     800 eV grid default sym default taufloor True: NOT converged  niter 40

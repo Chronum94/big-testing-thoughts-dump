@@ -1,0 +1,1 @@
+MGGA_X_R2SCAN 500 eV generic  E = -80.405150

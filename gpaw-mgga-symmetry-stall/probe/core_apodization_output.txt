@@ -1,0 +1,22 @@
+E_cut 500 eV -> core sphere G_c = 8.57 bohr^-1
+nct: max 7.184e-02, integral 0.1108, |F(Gc)|/F(0) 2.0e-03
+  sharp                      min tail -3.91e-05  max|change| r<1.5 8.36e-04 (1.2% of max)  d(integral)  5.1e-05
+  Hann                       min tail -9.27e-07  max|change| r<1.5 2.18e-02 (30.4% of max)  d(integral) -3.1e-08
+  Fejer-3D (ball autocorr.)  min tail  3.91e-08  max|change| r<1.5 3.67e-02 (51.1% of max)  d(integral) -1.6e-03
+  Gaussian G0=Gc/4           min tail -2.02e-13  max|change| r<1.5 5.73e-02 (79.7% of max)  d(integral) -6.8e-11
+tauct: max 9.387e-01, integral 1.4420, |F(Gc)|/F(0) 2.1e-03
+  sharp                      min tail -5.18e-04  max|change| r<1.5 1.09e-02 (1.2% of max)  d(integral)  6.7e-04
+  Hann                       min tail -1.23e-05  max|change| r<1.5 2.86e-01 (30.4% of max)  d(integral) -4.0e-07
+  Fejer-3D (ball autocorr.)  min tail  5.08e-07  max|change| r<1.5 4.80e-01 (51.1% of max)  d(integral) -2.1e-02
+  Gaussian G0=Gc/4           min tail -2.69e-12  max|change| r<1.5 7.49e-01 (79.8% of max)  d(integral) -8.8e-10
+E_cut 800 eV -> core sphere G_c = 10.84 bohr^-1
+nct: max 7.184e-02, integral 0.1108, |F(Gc)|/F(0) 9.0e-04
+  sharp                      min tail -2.21e-05  max|change| r<1.5 1.68e-04 (0.2% of max)  d(integral)  4.4e-05
+  Hann                       min tail -2.26e-07  max|change| r<1.5 1.44e-02 (20.0% of max)  d(integral) -1.0e-08
+  Fejer-3D (ball autocorr.)  min tail  3.08e-08  max|change| r<1.5 2.96e-02 (41.2% of max)  d(integral) -1.3e-03
+  Gaussian G0=Gc/4           min tail -1.76e-13  max|change| r<1.5 4.90e-02 (68.2% of max)  d(integral) -1.1e-10
+tauct: max 9.387e-01, integral 1.4420, |F(Gc)|/F(0) 9.2e-04
+  sharp                      min tail -2.96e-04  max|change| r<1.5 2.18e-03 (0.2% of max)  d(integral)  5.8e-04
+  Hann                       min tail -3.26e-06  max|change| r<1.5 1.88e-01 (20.0% of max)  d(integral) -1.4e-07
+  Fejer-3D (ball autocorr.)  min tail  4.01e-07  max|change| r<1.5 3.87e-01 (41.3% of max)  d(integral) -1.7e-02
+  Gaussian G0=Gc/4           min tail -2.34e-12  max|change| r<1.5 6.41e-01 (68.2% of max)  d(integral) -1.5e-09

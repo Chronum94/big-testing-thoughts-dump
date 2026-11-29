@@ -1,0 +1,2 @@
+dimerAB     800 eV finecore 1rs mask None sym off     MGGA_X_LAK    : converged E=-49.441393       niter 13 (71 s) | fine grid min n -3.9e-07 (178 < 0), min tau -7.4e-06 (3350 < 0)
+dimerA      800 eV finecore 1rs mask None sym off     MGGA_X_LAK    : converged E=-24.707511       niter 13 (60 s) | fine grid min n -5.5e-07 (9855 < 0), min tau -1.4e-05 (13949 < 0)

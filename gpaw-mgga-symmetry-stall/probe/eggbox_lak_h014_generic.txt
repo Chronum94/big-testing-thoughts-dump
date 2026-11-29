@@ -1,0 +1,1 @@
+MGGA_X_LAK   500 eV grid 80 generic  E = -77.720897

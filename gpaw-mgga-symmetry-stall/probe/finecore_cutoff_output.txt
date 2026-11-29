@@ -1,0 +1,1 @@
+1200 eV finecore 0 mask None sym off     MGGA_X_LAK    : converged E=-24.570890       niter 12 (28 s) | fine grid min n -3.1e-07 (160 < 0), min tau -1.4e-05 (13118 < 0)

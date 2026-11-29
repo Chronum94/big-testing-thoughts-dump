@@ -1,0 +1,3 @@
+benzene 0          500 eV finecore 0 mask None sym off     MGGA_X_LAK    : converged E=-77.731936       niter 13 (86 s) | fine grid min n -9.6e-06 (474962 < 0), min tau -2.0e-04 (656724 < 0)
+benzene z30        500 eV finecore 0 mask None sym off     MGGA_X_LAK    : converged E=-77.731936       niter 13 (91 s) | fine grid min n -9.6e-06 (474962 < 0), min tau -2.0e-04 (656724 < 0)
+benzene generic    500 eV finecore 0 mask None sym off     MGGA_X_LAK    : converged E=-77.726142       niter 14 (87 s) | fine grid min n -1.5e-05 (471299 < 0), min tau -2.2e-04 (657141 < 0)

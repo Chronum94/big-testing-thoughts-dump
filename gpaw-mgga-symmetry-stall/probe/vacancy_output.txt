@@ -1,0 +1,7 @@
+bulk clip 0: E -74.393046 eV  fine-grid min n 1.17e-02  min tau 1.51e-02
+bulk clip 1: E -74.384746 eV  fine-grid min n 1.17e-02  min tau 1.55e-02
+vac  clip 0: E -58.524341 eV  fine-grid min n 1.14e-02  min tau 1.16e-02
+vac  clip 1: E -58.516618 eV  fine-grid min n 1.14e-02  min tau 1.16e-02
+stock  : E_f(vacancy) = 6.5696 eV
+clipped: E_f(vacancy) = 6.5700 eV
+shift bulk +8.30 meV (+1.04 meV/atom), vacancy cell +7.72 meV, E_f(clipped) - E_f(stock) = +0.46 meV

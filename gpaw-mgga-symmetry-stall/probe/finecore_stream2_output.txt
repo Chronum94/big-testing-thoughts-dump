@@ -1,0 +1,8 @@
+ch4         1200 eV finecore 1 mask None sym off     MGGA_X_LAK    : converged E=-24.570822       niter 12 (25 s) | fine grid min n 8.1e-08 (0 < 0), min tau 5.4e-07 (0 < 0)
+ch4         1600 eV finecore 0 mask None sym off     MGGA_X_LAK    : converged E=-24.572534       niter 12 (33 s) | fine grid min n -4.1e-07 (75 < 0), min tau -5.6e-06 (7327 < 0)
+ch4         1600 eV finecore 1 mask None sym off     MGGA_X_LAK    : converged E=-24.572532       niter 12 (32 s) | fine grid min n 7.7e-08 (0 < 0), min tau 7.3e-07 (0 < 0)
+diamond     800 eV finecore 0 mask None sym default MGGA_X_LAK    : converged E=-74.393046       niter 11 (33 s) | fine grid min n 1.2e-02 (0 < 0), min tau 1.5e-02 (0 < 0)
+diamond     800 eV finecore 1 mask None sym default MGGA_X_LAK    : converged E=-74.391241       niter 11 (32 s) | fine grid min n 1.2e-02 (0 < 0), min tau 1.6e-02 (0 < 0)
+diamond_vac 800 eV finecore 0 mask None sym default MGGA_X_LAK    : converged E=-58.524341       niter 12 (29 s) | fine grid min n 1.1e-02 (0 < 0), min tau 1.2e-02 (0 < 0)
+diamond_vac 800 eV finecore 1 mask None sym default MGGA_X_LAK    : converged E=-58.523927       niter 12 (29 s) | fine grid min n 1.1e-02 (0 < 0), min tau 1.2e-02 (0 < 0)
+ch4         800 eV finecore 1 mask None sym off     MGGA_X_R2SCAN : converged E=-24.857319       niter 11 (6 s) | fine grid min n 1.1e-07 (0 < 0), min tau 3.9e-07 (0 < 0)

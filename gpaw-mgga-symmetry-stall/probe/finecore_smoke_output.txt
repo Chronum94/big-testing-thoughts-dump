@@ -1,0 +1,2 @@
+fine cores (PW sphere) built in 0.1 s on [70 70 70] with 88455 G (min fine nct -8.4e-08 vs interpolated coarse -6.9e-06; tauct -1.2e-06 vs -9.3e-05)
+ch4                800 eV finecore 1 mask None sym off     MGGA_X_LAK    : converged E=-24.556441       niter 12 (14 s) | fine grid min n 1.1e-07 (0 < 0), min tau 3.3e-07 (0 < 0)

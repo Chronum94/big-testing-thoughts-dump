@@ -1,0 +1,8 @@
+mask n<1e-10 TPSS           800 eV grid default sym default: NOT converged  niter 40
+mask n<1e-10 TPSS           800 eV grid default sym off: NOT converged  niter 40
+mask n<1e-06 TPSS           800 eV grid default sym default: NOT converged  niter 40
+mask n<1e-06 TPSS           800 eV grid default sym off: NOT converged  niter 40
+mask n<1e-10 MGGA_X_TPSS    800 eV grid default sym default: NOT converged  niter 40
+mask n<1e-10 MGGA_X_TPSS    800 eV grid default sym off: converged E=-25.983866  niter 28
+mask n<1e-06 MGGA_X_TPSS    800 eV grid default sym default: NOT converged  niter 40
+mask n<1e-06 MGGA_X_TPSS    800 eV grid default sym off: converged E=-25.983865  niter 24

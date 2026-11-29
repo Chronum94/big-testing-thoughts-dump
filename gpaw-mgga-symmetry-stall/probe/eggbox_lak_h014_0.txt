@@ -1,0 +1,1 @@
+MGGA_X_LAK   500 eV grid 80 0        E = -77.719363

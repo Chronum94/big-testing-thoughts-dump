@@ -1,0 +1,1 @@
+PBE          500 eV generic  E = -75.896512

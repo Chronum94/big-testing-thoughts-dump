@@ -1,0 +1,10 @@
+E_cut 2000 eV -> core sphere G_c = 17.15 bohr^-1
+nct: max 7.184e-02, integral 0.1108, |F(Gc)|/F(0) 2.3e-05
+  sharp                      min tail -1.51e-06  max|change| r<1.5 1.05e-04 (0.1% of max)  d(integral) -2.6e-07
+tauct: max 9.387e-01, integral 1.4420, |F(Gc)|/F(0) 2.3e-05
+  sharp                      min tail -2.05e-05  max|change| r<1.5 1.39e-03 (0.1% of max)  d(integral) -3.2e-06
+E_cut 3200 eV -> core sphere G_c = 21.69 bohr^-1
+nct: max 7.184e-02, integral 0.1108, |F(Gc)|/F(0) 9.6e-06
+  sharp                      min tail -3.78e-07  max|change| r<1.5 3.58e-05 (0.0% of max)  d(integral)  6.8e-07
+tauct: max 9.387e-01, integral 1.4420, |F(Gc)|/F(0) 9.8e-06
+  sharp                      min tail -5.24e-06  max|change| r<1.5 4.72e-04 (0.1% of max)  d(integral)  9.1e-06
