@@ -1,0 +1,8 @@
+MGGA_X_LAK+MGGA_C_LAK
+  tau = -4.3e-5 (as passed)   de/dtau  -114.884  de/dn  -0.001  de/dsigma  4.638e+11
+  tau = tau_W (alpha = 0)     de/dtau  -114.884  de/dn  -0.001  de/dsigma  4.638e+11
+  tau = 1e-7 (floor)          de/dtau    -0.000  de/dn  -0.001  de/dsigma -1.407e+11
+MGGA_X_R2SCAN+MGGA_C_R2SCAN
+  tau = -4.3e-5 (as passed)   de/dtau   -70.935  de/dn  -0.001  de/dsigma  1.145e+11
+  tau = tau_W (alpha = 0)     de/dtau   -70.935  de/dn  -0.001  de/dsigma  1.145e+11
+  tau = 1e-7 (floor)          de/dtau    -0.000  de/dn  -0.001  de/dsigma -6.409e+10
