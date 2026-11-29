@@ -1,0 +1,5 @@
+MGGA_X_LAK_sym-default                 NOT converged in 40 iterations   last iter: energy   -24.556784c eigst  -2.67 dens  -4.04  (49 s)
+MGGA_X_LAK_sym-off                     converged                        last iter: energy   -24.556789c eigst -8.28c dens -6.50c  (17 s)
+MGGA_X_R2SCAN_sym-default              converged                        last iter: energy   -24.858047c eigst -7.66c dens -6.12c  (9 s)
+TPSS_sym-default                       NOT converged in 40 iterations   last iter: energy -5672405577626678099959124852736.000000 eigst +59.90 dens  -0.70  (55 s)
+TPSS_sym-off                           NOT converged in 40 iterations   last iter: energy -21399287.482913 eigst +18.79 dens -11.50c  (54 s)
