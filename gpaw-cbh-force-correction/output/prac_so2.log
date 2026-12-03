@@ -1,0 +1,5 @@
+# so2: |F|max=2.855 eV/A.  baseline 1e-6/1e-8: 13 it, 4.5 s, max err vs truth 0.02 meV/A
+  dens/eig  it   time |  vs truth: std      CBH |  vs 1e-6: std      CBH   (meV/A)
+1e-05/1e-8  12    4.2 |           0.07     0.02 |          0.07     0.01
+1e-04/1e-8  11    3.7 |           0.36     0.07 |          0.38     0.07
+1e-03/1e-8  11    3.4 |           0.36     0.07 |          0.38     0.07

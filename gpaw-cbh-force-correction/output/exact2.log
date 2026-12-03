@@ -1,0 +1,48 @@
+=== h2o 15:58:30
+# pw h2o: spin components=1, |F_ref|max=2.214 eV/A, d rho/dR by +-0.01 A
+## psi as SCF left them   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.0246/0.0131 | B 0.2785/0.0957 | B+rigid 0.0244/0.0147 a=+0.98 | B+exact 0.0241/0.0123 a=+0.91 | |exact-rigid| 0.0300  parts(rms) grid 0.0368 1c 0.0026 ghat 0.1390
+ 3e-03 it= 8 std 0.0968/0.0329 | B 0.1675/0.0573 | B+rigid 0.0564/0.0198 a=+1.47 | B+exact 0.0300/0.0102 a=+1.20 | |exact-rigid| 0.0265  parts(rms) grid 0.0251 1c 0.0066 ghat 0.0634
+ 1e-03 it=10 std 0.1005/0.0339 | B 0.2213/0.0741 | B+rigid 0.0320/0.0122 a=+1.15 | B+exact 0.0061/0.0027 a=+1.03 | |exact-rigid| 0.0258  parts(rms) grid 0.0288 1c 0.0064 ghat 0.0940
+ 3e-04 it=13 std 0.0042/0.0015 | B 0.0010/0.0005 | B+rigid 0.0040/0.0014 a=-0.08 | B+exact 0.0037/0.0012 a=-0.12 | |exact-rigid| 0.0004  parts(rms) grid 0.0009 1c 0.0001 ghat 0.0008
+## psi converged in V_in   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.1678/0.0575 | B 0.1463/0.0525 | B+rigid 0.0331/0.0161 a=+1.27 | B+exact 0.0001/0.0000 a=+1.00 | |exact-rigid| 0.0330  parts(rms) grid 0.0325 1c 0.0134 ghat 0.0526
+ 3e-03 it= 8 std 0.1338/0.0452 | B 0.2792/0.0941 | B+rigid 0.0491/0.0214 a=+1.19 | B+exact 0.0002/0.0001 a=+1.00 | |exact-rigid| 0.0490  parts(rms) grid 0.0440 1c 0.0125 ghat 0.1214
+ 1e-03 it=10 std 0.1008/0.0339 | B 0.2294/0.0768 | B+rigid 0.0273/0.0120 a=+1.11 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0274  parts(rms) grid 0.0334 1c 0.0066 ghat 0.1039
+ 3e-04 it=13 std 0.0051/0.0017 | B 0.0046/0.0016 | B+rigid 0.0027/0.0012 a=+0.76 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0027  parts(rms) grid 0.0027 1c 0.0008 ghat 0.0040
+=== of2 15:59:49
+Traceback (most recent call last):
+  File "exact2.py", line 30, in <module>
+    F_ref = cp.forces_all(ref_calc.dft, extras=False)['std']
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cbh_proto.py", line 218, in forces_all
+    lfc = atomic_valence_lfc(dft)
+  File "cbh_proto.py", line 79, in atomic_valence_lfc
+    assert abs(N - Nref) < 0.05 * Nref, (N, Nref)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (17.727397094189516, 20.0)
+=== no2 15:59:55
+Traceback (most recent call last):
+  File "exact2.py", line 30, in <module>
+    F_ref = cp.forces_all(ref_calc.dft, extras=False)['std']
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cbh_proto.py", line 215, in forces_all
+    set_x(dens, x_in)
+    ~~~~~^^^^^^^^^^^^
+  File "cbh_proto.py", line 175, in set_x
+    dens.D_asii.data[:] = x[n:]
+    ~~~~~~~~~~~~~~~~^^^
+ValueError: could not broadcast input array from shape (1014,) into shape (2,507)
+=== so2 16:00:04
+# pw so2: spin components=1, |F_ref|max=2.855 eV/A, d rho/dR by +-0.01 A
+## psi as SCF left them   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.4058/0.1751 | B 1.0337/0.4913 | B+rigid 0.0656/0.0262 a=+0.98 | B+exact 0.0784/0.0344 a=+0.97 | |exact-rigid| 0.0201  parts(rms) grid 0.3882 1c 0.0103 ghat 0.8920
+ 3e-03 it= 8 std 0.1719/0.0881 | B 0.2253/0.1124 | B+rigid 0.0855/0.0382 a=+1.30 | B+exact 0.0865/0.0394 a=+1.32 | |exact-rigid| 0.0038  parts(rms) grid 0.0787 1c 0.0020 ghat 0.1540
+ 1e-03 it= 9 std 0.0741/0.0350 | B 0.0843/0.0469 | B+rigid 0.0351/0.0130 a=+1.04 | B+exact 0.0325/0.0125 a=+1.01 | |exact-rigid| 0.0026  parts(rms) grid 0.0352 1c 0.0010 ghat 0.0724
+ 3e-04 it=11 std 0.0153/0.0081 | B 0.0207/0.0121 | B+rigid 0.0133/0.0065 a=+0.93 | B+exact 0.0112/0.0056 a=+0.95 | |exact-rigid| 0.0025  parts(rms) grid 0.0050 1c 0.0009 ghat 0.0128
+## psi converged in V_in   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.4041/0.1840 | B 1.0412/0.4664 | B+rigid 0.0397/0.0198 a=+0.99 | B+exact 0.0017/0.0006 a=+1.00 | |exact-rigid| 0.0398  parts(rms) grid 0.4008 1c 0.0207 ghat 0.8492
+ 3e-03 it= 8 std 0.1533/0.0922 | B 0.2203/0.1410 | B+rigid 0.0078/0.0043 a=+1.03 | B+exact 0.0001/0.0001 a=+1.00 | |exact-rigid| 0.0077  parts(rms) grid 0.1122 1c 0.0025 ghat 0.2371
+ 1e-03 it= 9 std 0.1039/0.0533 | B 0.1522/0.0851 | B+rigid 0.0110/0.0064 a=+1.07 | B+exact 0.0001/0.0000 a=+1.00 | |exact-rigid| 0.0110  parts(rms) grid 0.0427 1c 0.0041 ghat 0.1102
+ 3e-04 it=11 std 0.0341/0.0154 | B 0.0521/0.0259 | B+rigid 0.0058/0.0032 a=+1.08 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0058  parts(rms) grid 0.0082 1c 0.0022 ghat 0.0249
+done

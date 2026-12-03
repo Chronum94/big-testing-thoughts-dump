@@ -1,0 +1,5 @@
+# of2: |F|max=1.535 eV/A.  baseline 1e-6/1e-8: 13 it, 4.8 s, max err vs truth 0.01 meV/A
+  dens/eig  it   time |  vs truth: std      CBH |  vs 1e-6: std      CBH   (meV/A)
+1e-05/1e-8  12    4.4 |           0.10     0.04 |          0.10     0.04
+1e-04/1e-8  10    3.4 |           0.83     0.24 |          0.83     0.24
+1e-03/1e-8  10    3.3 |           0.83     0.24 |          0.83     0.24

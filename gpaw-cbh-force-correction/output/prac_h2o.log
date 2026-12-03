@@ -1,0 +1,5 @@
+# h2o: |F|max=2.214 eV/A.  baseline 1e-6/1e-8: 14 it, 3.7 s, max err vs truth 0.02 meV/A
+  dens/eig  it   time |  vs truth: std      CBH |  vs 1e-6: std      CBH   (meV/A)
+1e-05/1e-8  11    2.7 |           0.08     0.02 |          0.10     0.04
+1e-04/1e-8  11    2.8 |           0.08     0.02 |          0.10     0.04
+1e-03/1e-8  11    2.4 |           0.08     0.02 |          0.10     0.04

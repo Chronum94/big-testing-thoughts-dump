@@ -1,0 +1,12 @@
+# pw of2: spin components=1, |F_ref|max=1.535 eV/A, d rho/dR by +-0.01 A
+## psi as SCF left them   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.2228/0.0916 | B 1.3849/0.6214 | B+rigid 0.1005/0.0470 a=+0.95 | B+exact 0.0867/0.0359 a=+0.99 | |exact-rigid| 0.0749  parts(rms) grid 0.2457 1c 0.0159 ghat 0.8194
+ 3e-03 it= 8 std 0.0994/0.0536 | B 0.1902/0.0896 | B+rigid 0.0179/0.0098 a=+0.95 | B+exact 0.0328/0.0132 a=+1.11 | |exact-rigid| 0.0357  parts(rms) grid 0.1076 1c 0.0083 ghat 0.1942
+ 1e-03 it= 9 std 0.0125/0.0052 | B 0.0304/0.0155 | B+rigid 0.0218/0.0093 a=+0.69 | B+exact 0.0142/0.0061 a=+0.80 | |exact-rigid| 0.0076  parts(rms) grid 0.0126 1c 0.0015 ghat 0.0299
+ 3e-04 it=10 std 0.0052/0.0024 | B 0.0134/0.0070 | B+rigid 0.0051/0.0023 a=+1.00 | B+exact 0.0031/0.0018 a=+0.91 | |exact-rigid| 0.0033  parts(rms) grid 0.0081 1c 0.0012 ghat 0.0073
+## psi converged in V_in   max/rms eV/A, a=best-fit scale
+ 1e-02 it= 6 std 0.2215/0.0963 | B 1.1563/0.5122 | B+rigid 0.0797/0.0414 a=+0.95 | B+exact 0.0007/0.0003 a=+1.00 | |exact-rigid| 0.0796  parts(rms) grid 0.2528 1c 0.0210 ghat 0.7188
+ 3e-03 it= 8 std 0.0975/0.0492 | B 0.1977/0.0934 | B+rigid 0.0404/0.0172 a=+0.86 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0404  parts(rms) grid 0.1223 1c 0.0091 ghat 0.2222
+ 1e-03 it= 9 std 0.0153/0.0085 | B 0.0697/0.0339 | B+rigid 0.0056/0.0024 a=+0.95 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0056  parts(rms) grid 0.0091 1c 0.0003 ghat 0.0420
+ 3e-04 it=10 std 0.0071/0.0038 | B 0.0395/0.0216 | B+rigid 0.0045/0.0023 a=+1.09 | B+exact 0.0000/0.0000 a=+1.00 | |exact-rigid| 0.0045  parts(rms) grid 0.0110 1c 0.0021 ghat 0.0148
+done
